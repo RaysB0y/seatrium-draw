@@ -1,0 +1,22 @@
+{
+  "name": "spin-draw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node src/database/migrate.js",
+    "seed": "node src/database/seed.js",
+    "init-db": "node src/database/init.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001cff">
+  <title>GLOBAL COMPLIANCE | SEATRIUM</title>
+  <link rel="icon" href="/assets/seatrium-logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/style.css?v=20261209-0001">
+</head>
+<body>
+  <div class="space-glow glow-one"></div>
+  <div class="space-glow glow-two"></div>
+
+  <main class="dashboard">
+    <header class="brand-header">
+      <a class="brand" href="/">
+        <img src="/assets/seatrium-logo.png" alt="Seatrium">
+        <span>SEATRIUM</span>
+      </a>
+      <div class="event-brand">
+        <p>EMPLOYEE LUCKY DRAW</p>
+        <h1>GLOBAL <span>COMPLIANCE</span></h1>
+      </div>
+      <div class="header-actions">
+        <a class="primary-link" href="/draw.html">Open Slot Machine</a>
+        <button id="muteButton" class="icon-button" type="button">🔊</button>
+        <button id="logoutButton" class="logout-button" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article><span>Total Employees</span><strong id="totalCount">...</strong></article>
+      <article><span>Eligible</span><strong id="eligibleCount">...</strong></article>
+      <article><span>Total Winners</span><strong id="winnerCount">...</strong></article>
+      <article><span>Claimed</span><strong id="claimedCount">...</strong></article>
+      <article><span>Forfeited</span><strong id="forfeitedCount">...</strong></article>
+    </section>
+    <p id="dashboardConnectionStatus" class="dashboard-sync-status" role="status" aria-live="polite">Connecting to server…</p>
+
+    <div class="dashboard-layout">
+      <section class="glass-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="employees" type="button">Employee Management</button>
+          <button class="tab" data-tab="history" type="button">Winner History</button>
+        </div>
+
+        <div id="employeesTab" class="tab-panel active">
+          <div class="toolbar">
+            <input id="participantSearch" type="search" placeholder="Search name or Badge ID">
+            <select id="departmentFilter"><option value="">All Departments</option></select>
+            <button id="openAddButton" class="secondary-button" type="button">+ Employee</button>
+          </div>
+
+          <div id="employeeForm" class="employee-form hidden">
+            <input id="editId" type="hidden">
+            <input id="badgeInput" placeholder="Badge ID" maxlength="30">
+            <input id="nameInput" placeholder="Employee Name" maxlength="150">
+            <input id="departmentInput" placeholder="Department" maxlength="150">
+            <input id="pointsInput" type="number" min="0" value="30" placeholder="Points">
+            <input id="phoneInput" placeholder="WhatsApp Number" maxlength="25">
+            <button id="saveEmployeeButton" class="secondary-button" type="button">Save</button>
+            <button id="cancelEmployeeButton" class="ghost-button" type="button">Cancel</button>
+          </div>
+
+          <details class="bulk-panel">
+            <summary>Bulk Import</summary>
+            <textarea id="bulkInput" rows="5" placeholder="badge_id|name|department|whatsapp_number"></textarea>
+            <button id="bulkImportButton" class="secondary-button" type="button">Import Lines</button>
+          </details>
+
+          <div id="participantList" class="employee-list"><div class="bulk-panel">Loading employees…</div></div>
+        </div>
+
+        <div id="historyTab" class="tab-panel">
+          <div class="history-toolbar">
+            <select id="statusFilter">
+              <option value="ALL">All Winners</option>
+              <option value="PENDING">Pending</option>
+              <option value="CLAIMED">Claimed</option>
+              <option value="FORFEITED">Forfeited</option>
+            </select>
+            <button id="resetDrawingButton" class="danger-button" type="button">Reset Drawing</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Winner ID</th><th>Employee</th><th>Department</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="winnerTable"><tr><td colspan="5">Loading winners…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="confirmModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <h2 id="confirmTitle">Confirm</h2>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button id="confirmCancel" class="ghost-button" type="button">Cancel</button>
+        <button id="confirmAccept" class="danger-button" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminLogin" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <form id="adminLoginForm" class="modal-card login-card">
+      <h2>Admin login</h2>
+      <p>Masuk untuk mengakses data employee dan kontrol drawing.</p>
+      <label for="adminUsername">Username</label>
+      <input id="adminUsername" name="username" autocomplete="username" required>
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+      <p id="adminLoginError" class="login-error" role="alert"></p>
+      <div class="modal-actions">
+        <button id="adminLoginCancel" class="ghost-button" type="button">Cancel</button>
+        <button class="secondary-button" type="submit">Sign in</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="/js/app.js?v=20261209-0004"></script>
+</body>
+</html>

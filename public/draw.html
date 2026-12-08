@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153fe9" />
+    <title>GLOBAL COMPLIANCE | Lucky Draw</title>
+    <link rel="icon" href="/assets/seatrium-logo.png" type="image/png" />
+    <link rel="stylesheet" href="/css/style.css?v=20261209-0013" />
+  </head>
+  <body class="draw-admin">
+    <main class="draw-admin-shell">
+      <section id="drawStatusBanner" class="draw-status-banner">READY TO DRAW</section>
+      <p id="drawEligibleSummary" class="draw-eligible-summary">Loading eligible participants…</p>
+      <p id="drawConnectionStatus" class="sync-status" role="status" aria-live="polite">Connecting to server…</p>
+
+      <section class="draw-setup">
+        <nav class="draw-navigation" aria-label="Draw page navigation">
+          <a id="backToDashboard" class="back-dashboard-button" href="/dashboard">&larr; Kembali ke Dashboard</a>
+          <a id="openDisplay" class="open-display-button" href="/draw.html?display=1" target="_blank" rel="noopener noreferrer">Open Display</a>
+        </nav>
+        <small class="draw-instructions">Start each draw on the display screen. Set spin duration and display audio here, then manage winner claims, forfeits, and drawing sessions.</small>
+        <div class="draw-preferences">
+          <section class="duration-card control-duration-card">
+            <label for="durationSelect">SPIN DURATION</label>
+            <div class="duration-input">
+              <input id="durationSelect" type="number" min="5" max="60" step="1" value="10" />
+              <span>seconds</span>
+            </div>
+            <small id="durationSaveStatus" role="status">Default 10 seconds · Min 5 · Max 60</small>
+          </section>
+          <section class="audio-control-card" aria-label="Display audio controls">
+            <h2>Display Audio</h2>
+            <label for="musicVolume">Music</label>
+            <input id="musicVolume" type="range" min="0" max="100" value="38" />
+            <label for="effectsVolume">Effects</label>
+            <input id="effectsVolume" type="range" min="0" max="100" value="72" />
+            <button id="displayMute" class="light-outline-button" type="button" aria-pressed="false">Mute Audio</button>
+          </section>
+        </div>
+        <button id="forfeitAdmin" class="forfeit-admin-button" type="button" disabled>Forfeit Winner (Not Present)</button>
+      </section>
+
+      <section class="winner-table-card">
+        <div class="winner-table-header">
+          <h2>Winners</h2>
+          <div class="winner-table-actions">
+            <button id="forfeitedListButton" class="light-outline-button" type="button">Forfeited List <span id="forfeitedCount">0</span></button>
+            <button id="forfeitAllButton" class="light-outline-button orange" type="button" disabled>Forfeit All</button>
+            <button id="resetDrawingAdmin" class="reset-button" type="button">» Reset Drawing</button>
+          </div>
+        </div>
+        <div class="winner-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>BADGE ID</th>
+                <th>NAME</th>
+                <th>POSITION</th>
+                <th>DEPARTMENT</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="winnerTableBody">
+              <tr>
+                <td class="table-empty" colspan="6">Loading winners…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <section id="displayPage" class="draw-display" aria-hidden="true">
+      <header class="display-brand">
+        <img src="/assets/seatrium-logo.png" alt="Seatrium" />
+        <span>Seatrium</span>
+      </header>
+      <div class="display-event-label">GLOBAL COMPLIANCE <span>|</span> 2026</div>
+
+      <div class="display-center">
+        <p id="displayEyebrow">LUCKY DRAW</p>
+        <h1 id="displayHeading">Who will be our next lucky winner?</h1>
+        <p id="displayDrawPrompt" class="display-draw-prompt">Start the draw here. Configure duration and audio on Draw Controls.</p>
+
+        <div id="drawReel" class="draw-reel">
+          <div class="reel-name-viewport">
+            <div id="reelName" class="reel-name">READY</div>
+          </div>
+        </div>
+
+        <div id="displayCountdown" class="display-countdown" hidden>
+          <span id="countdownNumber">10</span>
+        </div>
+
+        <div id="winnerReveal" class="winner-reveal" hidden>
+          <h2 id="winnerRevealName">Winner</h2>
+          <p id="winnerRevealBadge">BADGE ID: —</p>
+          <p id="winnerRevealDepartment">DEPARTMENT: —</p>
+        </div>
+
+        <button id="displayStart" class="display-start-button" type="button" disabled>START DRAW</button>
+      </div>
+    </section>
+
+    <div id="confirmModal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <h2 id="confirmTitle">Confirm</h2>
+        <p id="confirmMessage"></p>
+        <div class="modal-actions">
+          <button id="confirmCancel" class="ghost-button" type="button">Cancel</button>
+          <button id="confirmAccept" class="danger-button" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminLogin" class="modal" aria-hidden="true">
+      <div class="modal-backdrop"></div>
+      <form id="adminLoginForm" class="modal-card login-card">
+        <h2>Admin login</h2>
+        <p>Masuk untuk menjalankan drawing dari display atau mengelola hasil undian.</p>
+        <label for="adminUsername">Username</label>
+        <input id="adminUsername" name="username" autocomplete="username" required />
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+        <p id="adminLoginError" class="login-error" role="alert"></p>
+        <div class="modal-actions">
+          <button id="adminLoginCancel" class="ghost-button" type="button">Cancel</button>
+          <button class="start-draw-button" type="submit">Sign in</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script type="module" src="/js/draw.js?v=20261209-0020"></script>
+    <script src="/libs/confetti.browser.js"></script>
+  </body>
+</html>
